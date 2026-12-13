@@ -11,6 +11,8 @@
 
 网页先加载轻量预览，再用原始 PNG 绘制动态壁纸。默认跟随系统时间和月份。
 
+修改 `page.html` 或预览图后，运行 `node build-page.mjs` 更新 GitHub Pages 使用的 `index.html`。
+
 ## 本地使用
 
 运行 `node export.mjs`，在 `dist/` 下生成合集和三张单独的离线网页。双击 HTML 即可观看。

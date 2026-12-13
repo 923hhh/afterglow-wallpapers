@@ -4,8 +4,9 @@ import {resolve} from 'node:path';
 const read=(file,encoding)=>readFileSync(new URL(file,import.meta.url),encoding);
 const dir=resolve(process.argv[2]||'dist');
 mkdirSync(dir,{recursive:true});
-const template=read('index.html','utf8')
-  .replace(/<script src="([\w.]+)"><\/script>/g,(_,name)=>'<script>'+read(name,'utf8')+'</script>')
+const template=read('page.html','utf8')
+  .replace(/<!-- startup -->[\s\S]*?<!-- \/startup -->\n/,'')
+  .replace(/<script defer src="([\w.]+)"><\/script>/g,(_,name)=>'<script>'+read(name,'utf8')+'</script>')
   .trim();
 for(const [id,title] of Object.entries({'':'光阴三景',dome:'01-穹顶来信',market:'02-水街慢日',road:'03-落日公路'})){
   const html=template

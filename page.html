@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光阴三景</title>
+<style>
+body{background:#0d1020;margin:0;overflow:hidden;cursor:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+</style>
+<!-- startup -->
+<style>
+#first-view{position:fixed;inset:0;background-size:cover;background-position:center;image-rendering:pixelated}
+#first-view+canvas{visibility:hidden}
+[data-initial="market"] #first-view{background-image:url("market-preview.webp")}
+[data-initial="road"] #first-view{background-image:url("road-preview.webp")}
+/* previews */
+</style>
+<script>
+(()=>{
+  const scene=location.hash.slice(1);
+  const month=new Date().getMonth();
+  const key=scene==='road'||scene==='market'?scene:month<2||month===11?'dome':'meadow';
+  document.documentElement.dataset.initial=key;
+  const image=new Image();
+  image.src=key+'.png';
+  window.afterglowInitial={key,image};
+})();
+</script>
+<div id="first-view" aria-hidden="true"></div>
+<!-- /startup -->
+<canvas width="1280" height="720" aria-label="光阴三景"></canvas>
+<script defer src="light.js"></script>
+<script defer src="traffic.js"></script>
+<script defer src="geese.js"></script>
+<script defer src="road.js"></script>
+<script defer src="market.js"></script>
+<script defer src="dome.js"></script>
+<script defer src="player.js"></script>
+</html>

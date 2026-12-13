@@ -31,8 +31,9 @@ const sourceFor=(id,season)=>id==='dome' && season!=='winter'?'meadow':id;
 const loading=new Map();
 function loadArt(key){
   if(!loading.has(key)){
-    const img=new Image();
-    img.src=pictures[key];
+    const startup=window.afterglowInitial;
+    const img=startup?.key===key?startup.image:new Image();
+    if(!img.src)img.src=pictures[key];
     loading.set(key,img.decode().then(()=>{art[key]=img;}).catch(error=>{
       loading.delete(key);
       throw error;
@@ -131,21 +132,9 @@ window.addEventListener('keydown',ev=>{
 });
 const ready=(async()=>{
   const initial=sourceFor(active,settings()[0]);
-  if(!pictures[initial].startsWith('data:')){
-    const preview=new Image();
-    preview.src=initial+'-preview.webp';
-    const original=loadArt(initial);
-    const firstImage=await Promise.race([
-      preview.decode().then(()=>preview,()=>original.then(()=>art[initial])),
-      original.then(()=>art[initial]),
-    ]);
-    g.drawImage(firstImage,0,0,1280,720);
-    await original;
-  }else{
-    await loadArt(initial);
-  }
-  // Let the browser show the original plate while preparing the lighting.
+  await loadArt(initial);
   g.drawImage(art[initial],0,0,1280,720);
+  document.getElementById('first-view')?.remove();
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   selectScene(active);
   requestAnimationFrame(tick);
